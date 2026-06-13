@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Dark mode is driven by a `.dark` class on <html> (toggled by ThemeProvider
+   and the inline FOUC-safe script in index.html). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Design tokens. Two layers:
+  1. `:root` / `.dark` declare raw OKLCH values — the source of truth, easy to
+     reason about (lightness, chroma, hue) and to keep WCAG-AA contrast in both
+     themes.
+  2. `@theme inline` maps those CSS variables onto Tailwind's color/radius/shadow
+     scales so utilities like `bg-primary`, `text-muted-foreground`,
+     `rounded-lg`, `shadow-card` resolve to them.
+*/
+
+:root {
+  /* Surfaces & text. The page sits a touch cooler and darker than pure white so
+     the white cards lift cleanly off it — the separation that reads "crafted"
+     rather than flat. */
+  --background: oklch(0.975 0.004 264);
+  --foreground: oklch(0.2 0.02 270);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 270);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 270);
+
+  /* Indigo / violet accent ramp */
+  --primary: oklch(0.55 0.21 277);
+  --primary-foreground: oklch(0.98 0.01 277);
+
+  --secondary: oklch(0.96 0.01 270);
+  --secondary-foreground: oklch(0.3 0.03 277);
+
+  --accent: oklch(0.95 0.03 290);
+  --accent-foreground: oklch(0.35 0.12 290);
+
+  --muted: oklch(0.97 0.005 270);
+  --muted-foreground: oklch(0.53 0.02 270);
+
+  /* Semantic system colors */
+  --success: oklch(0.65 0.16 150);
+  --success-foreground: oklch(0.98 0.02 150);
+  --warning: oklch(0.78 0.16 75);
+  --warning-foreground: oklch(0.3 0.06 75);
+  --danger: oklch(0.59 0.22 27);
+  --danger-foreground: oklch(0.98 0.01 27);
+  --info: oklch(0.62 0.15 240);
+  --info-foreground: oklch(0.98 0.01 240);
+
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+
+  /* Borders, inputs, focus ring. A slightly crisper hairline gives cards and
+     table rows definition without looking boxed-in. */
+  --border: oklch(0.905 0.006 264);
+  --input: oklch(0.9 0.006 264);
+  --ring: oklch(0.55 0.21 277);
+
+  /* Chart palette — color-blind-aware, ordered for sequential use */
+  --chart-1: oklch(0.55 0.21 277);
+  --chart-2: oklch(0.62 0.19 200);
+  --chart-3: oklch(0.7 0.17 145);
+  --chart-4: oklch(0.78 0.16 75);
+  --chart-5: oklch(0.62 0.21 350);
+  --chart-6: oklch(0.6 0.13 250);
+
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: oklch(0.18 0.02 270);
+  --foreground: oklch(0.95 0.01 270);
+
+  --card: oklch(0.22 0.02 270);
+  --card-foreground: oklch(0.95 0.01 270);
+
+  --popover: oklch(0.22 0.02 270);
+  --popover-foreground: oklch(0.95 0.01 270);
+
+  --primary: oklch(0.68 0.18 277);
+  --primary-foreground: oklch(0.18 0.04 277);
+
+  --secondary: oklch(0.28 0.02 270);
+  --secondary-foreground: oklch(0.9 0.02 277);
+
+  --accent: oklch(0.32 0.06 290);
+  --accent-foreground: oklch(0.92 0.04 290);
+
+  --muted: oklch(0.27 0.02 270);
+  --muted-foreground: oklch(0.68 0.02 270);
+
+  --success: oklch(0.7 0.15 150);
+  --success-foreground: oklch(0.18 0.03 150);
+  --warning: oklch(0.8 0.15 75);
+  /* Light amber so it reads on dark surfaces (used as text on translucent/plain
+     backgrounds, never as a label on a solid amber fill). */
+  --warning-foreground: oklch(0.85 0.12 75);
+  --danger: oklch(0.65 0.2 27);
+  --danger-foreground: oklch(0.98 0.01 27);
+  --info: oklch(0.68 0.14 240);
+  --info-foreground: oklch(0.16 0.03 240);
+
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+
+  --border: oklch(0.3 0.02 270);
+  --input: oklch(0.32 0.02 270);
+  --ring: oklch(0.68 0.18 277);
+
+  --chart-1: oklch(0.7 0.18 277);
+  --chart-2: oklch(0.72 0.16 200);
+  --chart-3: oklch(0.76 0.16 145);
+  --chart-4: oklch(0.82 0.15 75);
+  --chart-5: oklch(0.7 0.19 350);
+  --chart-6: oklch(0.68 0.12 250);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  /* 8px-based radius scale */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Premium shadow scale — one synced ramp. Every level shares the same cool
+     ink tint and the same "tight contact + soft diffuse" two-stop structure, so
+     a card at rest (card), on hover (md) and a popover (lg/xl) all read as the
+     same material at different elevations rather than unrelated drop shadows. */
+  --shadow-xs: 0 1px 2px 0 oklch(0.21 0.03 264 / 0.04);
+  --shadow-sm: 0 1px 2px 0 oklch(0.21 0.03 264 / 0.05),
+    0 1px 3px 0 oklch(0.21 0.03 264 / 0.04);
+  --shadow-card: 0 1px 2px 0 oklch(0.21 0.03 264 / 0.05),
+    0 6px 16px -6px oklch(0.21 0.03 264 / 0.09);
+  --shadow-md: 0 2px 4px -1px oklch(0.21 0.03 264 / 0.06),
+    0 12px 24px -8px oklch(0.21 0.03 264 / 0.12);
+  --shadow-lg: 0 4px 8px -2px oklch(0.21 0.03 264 / 0.08),
+    0 18px 36px -10px oklch(0.21 0.03 264 / 0.16);
+  --shadow-xl: 0 8px 16px -4px oklch(0.21 0.03 264 / 0.1),
+    0 28px 56px -12px oklch(0.21 0.03 264 / 0.22);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv11", "ss01";
+    font-variation-settings: normal;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Honor reduced-motion preferences globally. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
